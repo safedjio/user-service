@@ -4,6 +4,7 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 public class UserDTO {
@@ -31,4 +32,6 @@ public class UserDTO {
 
     @NotNull
     private Boolean active;
+
+    private List<PaymentCardDTO> paymentCards;
 }

@@ -25,8 +25,8 @@ CREATE TABLE payment_cards (
                                active BOOLEAN NOT NULL DEFAULT TRUE,
                                created_at TIMESTAMP NOT NULL,
                                updated_at TIMESTAMP NOT NULL,
-                               CONSTRAINT fk_payment_card_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                               CONSTRAINT fk_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE INDEX idx_card_number ON payment_cards(number);
+CREATE INDEX idx_users_name_surname ON users(name, surname);
 CREATE INDEX idx_card_user_id ON payment_cards(user_id);
