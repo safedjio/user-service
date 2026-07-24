@@ -13,8 +13,10 @@ import java.util.List;
 public interface PaymentCardRepository extends JpaRepository<PaymentCard, Long> {
 
     List<PaymentCard> findAllByUserId(Long userId);
+    long countByUserId(Long userId);
 
     @Modifying
     @Query(value = "UPDATE payment_cards SET active = :active WHERE id = :id", nativeQuery = true)
     void updateCardStatusNative(@Param("id") Long id, @Param("active") boolean active);
+
 }

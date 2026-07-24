@@ -33,10 +33,8 @@ public class User extends BaseEntity {
     private String email;
 
     @Column(nullable = false)
-    @Builder.Default
     private boolean active = true;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-    @Builder.Default
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<PaymentCard> paymentCards = new ArrayList<>();
 }
