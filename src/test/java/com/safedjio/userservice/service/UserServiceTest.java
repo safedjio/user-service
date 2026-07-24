@@ -1,8 +1,9 @@
 package com.safedjio.userservice.service;
 
-import com.safedjio.userservice.dto.PaymentCardDTO;
-import com.safedjio.userservice.entity.PaymentCard;
+import com.safedjio.userservice.dto.UserDTO;
 import com.safedjio.userservice.entity.User;
+import com.safedjio.userservice.exception.ResourceNotFoundException;
+import com.safedjio.userservice.mapper.UserMapper;
 import com.safedjio.userservice.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -10,34 +11,45 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class UserServiceTest {
+public class UserServiceTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private UserMapper userMapper;
 
     @InjectMocks
     private UserService userService;
 
     @Test
-    void shouldThrowExceptionWhenAddingSixthCard() {
+    void getUserById_Success() {
         User user = new User();
         user.setId(1L);
-        user.setPaymentCards(List.of(
-                new PaymentCard(), new PaymentCard(), new PaymentCard(),
-                new PaymentCard(), new PaymentCard() // Уже 5 карт
-        ));
+        user.setName("Ivan");
+
+        UserDTO userDTO = new UserDTO();
+        userDTO.setName("Ivan");
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(userMapper.toDto(any(User.class))).thenReturn(userDTO);
 
-        PaymentCardDTO newCard = new PaymentCardDTO();
+        UserDTO result = userService.getUserById(1L);
+        assertEquals("Ivan", result.getName());
+    }
 
-        assertThrows(IllegalStateException.class, () -> userService.addCard(1L, newCard));
+    @Test
+    void getUserById_ThrowsNotFoundException() {
+        when(userRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> userService.getUserById(1L));
     }
 }
