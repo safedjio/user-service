@@ -4,6 +4,7 @@ import com.safedjio.userservice.dto.PaymentCardDTO;
 import com.safedjio.userservice.dto.UserDTO;
 import com.safedjio.userservice.entity.PaymentCard;
 import com.safedjio.userservice.entity.User;
+import com.safedjio.userservice.exception.CardLimitExceededException;
 import com.safedjio.userservice.exception.ResourceNotFoundException;
 import com.safedjio.userservice.mapper.PaymentCardMapper;
 import com.safedjio.userservice.mapper.UserMapper;
@@ -95,7 +96,7 @@ public class UserService {
 
         if (user.getPaymentCards().size() >= 5) {
             log.warn("Add card rejected, userId={} already has max cards", userId);
-            throw new IllegalStateException("User cannot have more than 5 cards");
+            throw new CardLimitExceededException("User cannot have more than 5 cards");
         }
 
         PaymentCard card = cardMapper.toEntity(cardDTO);
